@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — Multilingual Notes</title>
+    <link rel="stylesheet" href="./src/shared/styles.css" />
+  </head>
+  <body>
+    <header id="app-header" class="site-header"></header>
+
+    <main class="page-container">
+      <section class="page-header">
+        <div>
+          <h1 class="page-title" data-i18n="settingsHeading">Settings</h1>
+          <p class="page-subtitle" data-i18n="languageSectionDesc">
+            Choose the language used for menus, buttons, and labels across the app.
+          </p>
+        </div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="lang-section-title">
+        <div class="settings-section-header">
+          <div>
+            <h2 id="lang-section-title" class="settings-section-title" data-i18n="languageSectionTitle">
+              Interface Language
+            </h2>
+            <p class="page-subtitle" data-i18n="languageSectionDesc">
+              Choose the language used for menus, buttons, and labels across the app.
+            </p>
+          </div>
+          <input
+            id="language-search"
+            type="search"
+            class="input"
+            placeholder="Search…"
+            style="min-width: 15rem;"
+          />
+        </div>
+        <div id="language-grid" class="language-grid"></div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="editor-pref-title">
+        <div class="settings-section-header">
+          <div>
+            <h2 id="editor-pref-title" class="settings-section-title" data-i18n="defaultEditorView">
+              Default Editor View
+            </h2>
+            <p class="page-subtitle" data-i18n="appearanceHeading">
+              Editor &amp; Appearance
+            </p>
+          </div>
+        </div>
+        <div id="editor-view-options" class="pref-options-row"></div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="health-section-title">
+        <div class="settings-section-header">
+          <div>
+            <h2 id="health-section-title" class="settings-section-title">
+              Backend &amp; SQLite Health
+            </h2>
+          </div>
+          <button id="refresh-health-btn" type="button" class="btn btn-sm">
+            Refresh
+          </button>
+        </div>
+        <div id="health-panel" class="health-panel"></div>
+      </section>
+    </main>
+
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script type="module" src="./src/pages/settings.js"></script>
+  </body>
+</html>

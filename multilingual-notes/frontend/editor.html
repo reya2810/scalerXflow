@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editor — Multilingual Notes</title>
+    <link rel="stylesheet" href="./src/shared/styles.css" />
+  </head>
+  <body>
+    <header id="app-header" class="site-header"></header>
+
+    <main class="page-container">
+      <div class="editor-shell">
+        <section class="editor-meta-bar" aria-label="Note metadata">
+          <input
+            id="note-title"
+            type="text"
+            class="input editor-title-input"
+            placeholder="Note title…"
+            data-i18n-placeholder="titlePlaceholder"
+          />
+
+          <select
+            id="note-language"
+            class="select"
+            aria-label="Note language"
+            data-i18n-aria="noteLanguage"
+          ></select>
+
+          <input
+            id="note-tags"
+            type="text"
+            class="input"
+            placeholder="Tags (comma separated)…"
+            data-i18n-placeholder="tagsPlaceholder"
+          />
+
+          <div class="editor-actions-group">
+            <span id="save-status" class="badge" data-i18n="saved">Saved</span>
+            <button id="share-note-btn" type="button" class="btn" data-i18n="shareUrl">
+              Share Link
+            </button>
+            <button id="save-note-btn" type="button" class="btn btn-primary" data-i18n="saveNote">
+              Save Note
+            </button>
+          </div>
+        </section>
+
+        <section id="share-banner" class="share-banner" hidden aria-live="polite">
+          <div>
+            <strong data-i18n="shareUrl">Share Link</strong>:
+            <a id="share-banner-link" class="share-banner-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div class="share-toolbar-group">
+            <button id="copy-banner-link-btn" type="button" class="btn btn-sm btn-primary" data-i18n="copyLink">
+              Copy Link
+            </button>
+            <button id="disable-share-btn" type="button" class="btn btn-sm btn-danger" data-i18n="sharingDisabled">
+              Disable Sharing
+            </button>
+          </div>
+        </section>
+
+        <section class="editor-toolbar-row" aria-label="Markdown formatting and view mode">
+          <div class="md-toolbar" role="toolbar" aria-label="Markdown Formatting">
+            <button type="button" class="md-tool-btn" data-md-action="h1" title="Heading 1"># H1</button>
+            <button type="button" class="md-tool-btn" data-md-action="h2" title="Heading 2">## H2</button>
+            <button type="button" class="md-tool-btn" data-md-action="bold" title="Bold"><strong>**B**</strong></button>
+            <button type="button" class="md-tool-btn" data-md-action="italic" title="Italic"><em>*I*</em></button>
+            <button type="button" class="md-tool-btn" data-md-action="code" title="Code"><code>`Code`</code></button>
+            <button type="button" class="md-tool-btn" data-md-action="quote" title="Blockquote">&gt; Quote</button>
+            <button type="button" class="md-tool-btn" data-md-action="list" title="Bullet List">- List</button>
+            <button type="button" class="md-tool-btn" data-md-action="task" title="Task List">- [ ] Task</button>
+            <button type="button" class="md-tool-btn" data-md-action="link" title="Link">[Link]</button>
+          </div>
+
+          <div class="view-switcher" role="tablist" aria-label="Editor View Mode">
+            <button type="button" class="view-tab" data-view-mode="write" data-i18n="writeTab">
+              Write
+            </button>
+            <button type="button" class="view-tab" data-view-mode="split" data-i18n="splitView">
+              Split View
+            </button>
+            <button type="button" class="view-tab" data-view-mode="preview" data-i18n="previewTab">
+              Preview
+            </button>
+          </div>
+        </section>
+
+        <section id="editor-panes" class="editor-panes" data-view="split">
+          <div class="editor-pane write-pane">
+            <div class="pane-header">
+              <span data-i18n="writeTab">Write</span>
+              <span id="note-dir-badge" class="badge">LTR</span>
+            </div>
+            <textarea
+              id="markdown-input"
+              class="markdown-textarea"
+              placeholder="Write your note in Markdown…"
+              data-i18n-placeholder="contentPlaceholder"
+              spellcheck="true"
+            ></textarea>
+          </div>
+
+          <div class="editor-pane preview-pane">
+            <div class="pane-header">
+              <span data-i18n="previewTab">Preview</span>
+              <span id="preview-lang-badge" class="badge">EN</span>
+            </div>
+            <div id="preview-scroll" class="preview-scroll">
+              <article id="markdown-preview" class="markdown-body"></article>
+            </div>
+          </div>
+        </section>
+
+        <footer class="editor-footer">
+          <div id="word-char-count">0 · 0</div>
+          <div id="shortcut-hint">Ctrl/Cmd + S</div>
+        </footer>
+      </div>
+    </main>
+
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script type="module" src="./src/pages/editor.js"></script>
+  </body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0F6B4E">
+  <meta name="description" content="Dukaan Dost — AI Voice-First Kirana Shop Management System in 22 Indian languages & English.">
+  <title>Dukaan Dost — Speak, Manage, Grow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/saas-theme.css">
+</head>
+<body>
+  <div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop"></div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Left Collapsible SaaS Sidebar -->
+    <aside class="app-sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-left brand" data-go="dashboard" role="button" tabindex="0">
+          <div class="brand-badge" aria-hidden="true">🏪</div>
+          <div class="sidebar-brand-text">
+            <h1 id="appTitle">Dukaan Dost</h1>
+            <div class="sidebar-brand-sub">Smart Grocery ERP</div>
+          </div>
+        </div>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse sidebar" aria-label="Collapse sidebar">⇄</button>
+      </div>
+
+      <!-- Primary + Secondary Page Navigation (20 Views) -->
+      <nav class="nav-strip" aria-label="Shop pages">
+        <div class="nav-group-label">Overview</div>
+        <button type="button" class="nav-tab active" data-view="dashboard"><span class="nav-icon">🏠</span> <span data-ui="navDashboard">Dashboard</span></button>
+        <button type="button" class="nav-tab" data-view="voice"><span class="nav-icon">🎙️</span> <span data-ui="navVoice">Voice AI</span></button>
+
+        <div class="nav-group-label">Catalog &amp; Inventory</div>
+        <button type="button" class="nav-tab" data-view="inventory"><span class="nav-icon">📦</span> <span data-ui="navInventory">Products</span></button>
+        <button type="button" class="nav-tab" data-view="add-product"><span class="nav-icon">➕</span> <span data-ui="navAddProduct">Add Product</span></button>
+        <button type="button" class="nav-tab" data-view="categories"><span class="nav-icon">🏷️</span> <span data-ui="navCategories">Categories</span></button>
+        <button type="button" class="nav-tab" data-view="stock-mgmt"><span class="nav-icon">📊</span> <span data-ui="navStockMgmt">Stock Mgmt</span></button>
+        <button type="button" class="nav-tab" data-view="product-analysis"><span class="nav-icon">📈</span> <span data-ui="navProductAnalysis">Product Analysis</span></button>
+        <button type="button" class="nav-tab" data-view="alerts"><span class="nav-icon">⚠️</span> <span data-ui="navAlerts">Low Stock Alerts</span></button>
+
+        <div class="nav-group-label">POS &amp; Finance</div>
+        <button type="button" class="nav-tab" data-view="sales"><span class="nav-icon">🧾</span> <span data-ui="navSales">Sales &amp; POS</span></button>
+        <button type="button" class="nav-tab" data-view="udhaar"><span class="nav-icon">📒</span> <span data-ui="navUdhaar">Udhaar</span></button>
+        <button type="button" class="nav-tab" data-view="customers"><span class="nav-icon">👥</span> <span data-ui="navCustomers">Customers</span></button>
+        <button type="button" class="nav-tab" data-view="suppliers"><span class="nav-icon">🚚</span> <span data-ui="navSuppliers">Suppliers</span></button>
+        <button type="button" class="nav-tab" data-view="expenses"><span class="nav-icon">💸</span> <span data-ui="navExpenses">Expenses</span></button>
+
+        <div class="nav-group-label">Reports &amp; Settings</div>
+        <button type="button" class="nav-tab" data-view="analytics"><span class="nav-icon">📉</span> <span data-ui="navAnalytics">Reports</span></button>
+        <button type="button" class="nav-tab" data-view="summary"><span class="nav-icon">📋</span> <span data-ui="navSummary">Summary</span></button>
+        <button type="button" class="nav-tab" data-view="transactions"><span class="nav-icon">🗂️</span> <span data-ui="navHistory">History</span></button>
+        <button type="button" class="nav-tab" data-view="lang-settings"><span class="nav-icon">🌐</span> <span data-ui="navLang">Settings (Lang)</span></button>
+        <button type="button" class="nav-tab" data-view="voice-settings"><span class="nav-icon">🔊</span> <span data-ui="navVoiceSet">Voice Settings</span></button>
+        <button type="button" class="nav-tab" data-view="db-admin"><span class="nav-icon">🗄️</span> <span data-ui="navDbAdmin">DB Admin</span></button>
+        <button type="button" class="nav-tab" data-view="auth"><span class="nav-icon">🔐</span> <span data-ui="navAuth">Account</span></button>
+      </nav>
+    </aside>
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+        <div class="page-heading-wrap">
+          <div class="page-breadcrumb" id="pageBreadcrumb">Dukaan Dost / Dashboard</div>
+          <div class="page-title-main" id="pageTitleMain">Dashboard</div>
+        </div>
+      </div>
+
+      <div class="topbar-search">
+        <span class="topbar-search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="globalSearchInput" placeholder="Search products, SKU, barcode… (Enter)" aria-label="Global product search">
+      </div>
+
+      <div class="topbar-controls">
+        <div class="status-row-inline">
+          <span class="pill-offline" id="connBadge">● Online • Synced</span>
+          <span class="pill-saved hidden" id="pendingSyncBadge">0 Pending Sync</span>
+        </div>
+        <button type="button" class="chip-btn" id="themeToggleBtn" title="Toggle Light/Dark theme">🌙 Dark</button>
+        <button type="button" class="chip-btn" id="globalReplayBtn" title="Replay last AI voice response">
+          🔊 <span id="globalReplayLabel">Replay</span>
+        </button>
+        <button type="button" class="lang-btn" data-go="lang-settings" id="topLangBtn">
+          🌐 <span id="currentLangLabel">English</span>
+        </button>
+        <button type="button" class="chip-btn" data-go="auth" id="topUserBtn">👤 <span id="topUserLabel">Sign In</span></button>
+      </div>
+    </header>
+
+    <!-- Offline Sync Banner (Shown when pending entries exist in IndexedDB) -->
+    <div class="sync-banner hidden" id="syncBanner">
+      <span id="syncBannerText">Pending offline entries ready to sync.</span>
+      <button type="button" class="sync-confirm-btn" id="syncNowBtn">Confirm &amp; Sync</button>
+    </div>
+
+    <main class="main-content">
+      <!-- 1. MAIN DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="card voice-hero">
+          <p class="tagline" id="taglineText">Your Smart Shop Assistant – Speak, Manage, Grow.</p>
+          <div class="provider-warning hidden" id="providerWarning"></div>
+
+          <!-- Siri-Style Real-Time Conversational Voice Agent Stage -->
+          <div class="siri-agent-stage" id="siriAgentStage" aria-label="Hands-Free Siri Voice Agent">
+            <div class="siri-agent-head">
+              <span class="siri-state-badge" id="siriStateBadge" data-state="IDLE">IDLE</span>
+              <span class="siri-mic-status" id="siriMicPermPill">Mic: Off</span>
+              <span class="siri-mic-status" id="siriAiStatusPill">AI: Ready</span>
+              <span class="siri-mic-status" id="siriToolStatusPill">Tool: Idle</span>
+              <span class="siri-mic-status" id="siriTtsStatusPill">TTS: Ready</span>
+              <span class="siri-mic-status" id="siriSessionStatusPill">Session: Idle</span>
+            </div>
+            <div class="siri-orb-row">
+              <button type="button" class="siri-mini-orb" id="siriOrbBtn" data-state="IDLE" aria-label="Activate or interrupt Siri voice agent">
+                <span class="siri-mini-ring" aria-hidden="true"></span>
+                <span class="siri-mini-core" aria-hidden="true"></span>
+              </button>
+              <div class="siri-meta-col">
+                <div class="siri-status-text" id="siriStatusText" role="status" aria-live="polite">Ready — Tap Start Hands-Free or Speak</div>
+                <div class="siri-meter-track" aria-label="Live microphone activity">
+                  <div class="siri-meter-fill" id="siriMicLevelFill"></div>
+                </div>
+                <div class="siri-agent-controls">
+                  <button type="button" class="replay-btn" id="siriStartBtn">🎙️ Start Hands-Free</button>
+                  <button type="button" class="replay-btn" id="siriMuteBtn" aria-pressed="false">🔇 Mute</button>
+                  <button type="button" class="stop-btn hidden" id="siriInterruptBtn">✋ Interrupt</button>
+                  <button type="button" class="stop-btn hidden" id="siriStopBtn">⏹ End Voice Mode</button>
+                </div>
+              </div>
+            </div>
+            <div class="siri-plan-strip hidden" id="siriPlanStrip"></div>
+          </div>
+
+          <!-- Assistant Bubble with Word Highlighting & Replay Controls -->
+          <div class="assistant-bubble">
+            <div class="assistant-header">
+              <div>
+                <span class="assistant-tag">Dukaan Dost AI</span>
+                <span class="small-badge" id="aiEngineBadge">Checking AI…</span>
+              </div>
+              <div class="assistant-voice-actions">
+                <button type="button" class="replay-btn" id="playBtn">▶ <span data-ui="playVoice">Play</span></button>
+                <button type="button" class="replay-btn" id="replayBtn">🔊 <span data-ui="replayVoice">Replay</span></button>
+                <button type="button" class="replay-btn" id="replayInLangBtn">🌐 <span data-ui="replayInLang">Replay in Selected Lang</span></button>
+                <button type="button" class="stop-btn hidden" id="pauseResumeBtn">⏸ <span data-ui="pauseVoice">Pause</span></button>
+                <button type="button" class="stop-btn hidden" id="stopBtn">⏹ <span data-ui="stopVoice">Stop</span></button>
+                <select id="dashSpeedSelect" aria-label="Playback Speed" style="padding:4px 6px;border-radius:8px;border:1px solid #d4cbb8;font-size:0.78rem;">
+                  <option value="0.75">0.75x</option>
+                  <option value="0.92" selected>0.92x</option>
+                  <option value="1.05">1.05x</option>
+                  <option value="1.2">1.20x</option>
+                </select>
+              </div>
+            </div>
+            <div class="assistant-text" id="assistantText"></div>
+            <div class="provider-warning hidden" id="audioLoadingNote">⏳ Generating voice audio…</div>
+            <div class="provider-warning hidden" id="audioErrorNote"><span id="audioErrorMsg"></span> <button type="button" class="small-action-btn hidden" id="audioRetryBtn">↻ Retry Audio</button></div>
+            <div class="sql-preview-chip hidden" id="sqlPreviewChip"></div>
+          </div>
+
+          <!-- Confirmation / Clarification Panel -->
+          <div class="interactive-panel hidden" id="interactivePanel"></div>
+
+          <!-- Largest Microphone Button on Dashboard -->
+          <div class="mic-zone">
+            <button type="button" class="mic-btn mic-hero-btn" id="micBtn" aria-pressed="false">
+              <span class="mic-pulse" aria-hidden="true"></span>
+              <span class="mic-icon" aria-hidden="true">🎙️</span>
+              <span class="mic-label" id="micLabel">Tap to Speak</span>
+            </button>
+            <div class="live-transcript hidden" id="liveTranscript"></div>
+          </div>
+
+          <form class="text-input-bar" id="textCommandForm" autocomplete="off">
+            <input type="text" id="textCommandInput" class="text-input" placeholder="Noisy shop or prefer typing? Type command here…">
+            <button type="submit" class="send-btn" id="sendTextBtn">Send</button>
+          </form>
+
+          <details class="siri-history-drawer" id="siriHistoryDrawer">
+            <summary>Voice Conversation History (<span id="siriHistoryCount">0</span>)</summary>
+            <div class="siri-history-list" id="siriHistoryList" role="log" aria-live="off"></div>
+          </details>
+        </div>
+
+        <!-- 4 Large Primary Action Buttons -->
+        <div class="action-grid">
+          <button type="button" class="action-card action-sale" data-go="sales">
+            <span class="action-icon">🧾</span>
+            <span class="action-title" data-ui="actionSale">Record Sale</span>
+            <span class="action-sub" data-ui="actionSaleSub">Cash, UPI or Udhaar</span>
+          </button>
+          <button type="button" class="action-card action-stock" data-go="inventory">
+            <span class="action-icon">📦</span>
+            <span class="action-title" data-ui="actionStock">Update Stock</span>
+            <span class="action-sub" data-ui="actionStockSub">Deliveries &amp; levels</span>
+          </button>
+          <button type="button" class="action-card action-udhaar" data-go="udhaar">
+            <span class="action-icon">📒</span>
+            <span class="action-title" data-ui="actionUdhaar">Customer Credit</span>
+            <span class="action-sub" data-ui="actionUdhaarSub">Udhaar &amp; payments</span>
+          </button>
+          <button type="button" class="action-card action-summary" data-go="summary">
+            <span class="action-icon">📊</span>
+            <span class="action-title" data-ui="actionSummary">Daily Summary</span>
+            <span class="action-sub" data-ui="actionSummarySub">Sales, profit &amp; alerts</span>
+          </button>
+        </div>
+
+        <button type="button" class="primary-btn full-btn" id="dashAddItemBtn" data-go="add-product" data-ui="dashAddItemBtn">➕ Add New Product (Voice, Manual or CSV)</button>
+
+        <!-- Dashboard KPIs -->
+        <div class="kpi-grid" id="dashboardKpiGrid"></div>
+
+        <!-- Low Stock Alerts, Recent Transactions, Outstanding Supplier Payments -->
+        <div class="card">
+          <div class="section-head"><h3>⚠️ <span data-ui="secLowStock">Low-Stock Alerts</span></h3><button type="button" class="link-btn" data-go="inventory" data-ui="btnManage">Manage</button></div>
+          <ul class="record-list" id="dashLowStockList"></ul>
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>🧾 <span data-ui="secRecentTx">Recent Transactions</span></h3><button type="button" class="link-btn" data-go="transactions" data-ui="btnSeeAll">See All</button></div>
+          <ul class="record-list" id="dashRecentList"></ul>
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>🚚 <span data-ui="secSupplierDues">Outstanding Supplier Payments</span></h3><button type="button" class="link-btn" data-go="suppliers" data-ui="btnManage">Manage</button></div>
+          <ul class="record-list" id="dashSupplierDueList"></ul>
+        </div>
+      </section>
+
+      <!-- 2. VOICE ASSISTANT PAGE -->
+      <section id="view-voice" class="view">
+        <div class="card view-banner">
+          <div><h2>🎙️ <span data-ui="pageVoiceTitle">Voice-to-Voice Assistant</span></h2><p class="muted" data-ui="pageVoiceSub">Tap any example or speak. Every reply is cached for exact replay.</p></div>
+          <button type="button" class="mini-mic-btn" id="voicePageMicBtn">🎙️ <span data-ui="btnSpeak">Speak</span></button>
+        </div>
+        <div class="card">
+          <h3 data-ui="secTryCommands">Try Voice Commands</h3>
+          <div class="example-chips" id="voiceExampleChips"></div>
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>🔁 <span data-ui="secVoiceHistory">Voice Response History (Exact Replay)</span></h3><span class="muted" data-ui="replayVoice">Tap Replay</span></div>
+          <ul class="record-list" id="voicePageHistoryList"></ul>
+        </div>
+      </section>
+
+      <!-- 3. RECORD SALE PAGE -->
+      <section id="view-sales" class="view">
+        <div class="card view-banner">
+          <div><h2>🧾 <span data-ui="pageSalesTitle">Record Sale</span></h2><p class="muted" data-ui="pageSalesSub">Confirm entry before saving to SQL database.</p></div>
+          <button type="button" class="mini-mic-btn" data-speak-now="1">🎙️ <span data-ui="btnSpeak">Speak Sale</span></button>
+        </div>
+        <form class="card quick-form" id="quickSaleForm">
+          <div class="form-row">
+            <label><span data-ui="lblProduct">Product</span> <input type="text" id="saleItemInput" list="inventoryDatalist" placeholder="Tea Packets" required></label>
+            <label><span data-ui="lblQuantity">Quantity</span> <input type="number" id="saleQtyInput" min="0.25" step="0.25" value="1" required></label>
+          </div>
+          <div class="form-row">
+            <label><span data-ui="lblTotalPrice">Total Price (₹)</span> <input type="number" id="saleAmountInput" min="0" step="1" placeholder="40" required></label>
+            <label><span data-ui="lblPaymentMode">Payment Mode</span>
+              <select id="saleModeInput">
+                <option value="cash" data-ui="modeCash">Cash (Paid)</option>
+                <option value="upi" data-ui="modeUpi">UPI (Paid)</option>
+                <option value="udhaar" data-ui="modeUdhaar">Udhaar (Credit)</option>
+              </select>
+            </label>
+          </div>
+          <label id="saleCustomerWrap" class="hidden"><span data-ui="lblCustomerName">Customer Name</span> <input type="text" id="saleCustomerInput" list="customerDatalist" placeholder="Ravi"></label>
+          <button type="submit" class="primary-btn full-btn" data-ui="btnConfirmSaleSubmit">Review &amp; Confirm Sale</button>
+        </form>
+        <div class="card">
+          <h3 data-ui="secTodaysSales">Today’s Sales</h3>
+          <ul class="record-list" id="salesPageList"></ul>
+        </div>
+      </section>
+
+      <!-- 4. PRODUCTS MANAGEMENT PAGE -->
+      <section id="view-inventory" class="view">
+        <div class="card view-banner">
+          <div><h2>📦 <span data-ui="pageInvTitle">Product Management</span></h2><p class="muted" data-ui="pageInvSub">Search, filter, edit prices, adjust stock, view history &amp; archive.</p></div>
+          <button type="button" class="primary-btn" data-go="add-product">➕ <span data-ui="btnAddProductShort">Add New Product</span></button>
+        </div>
+
+        <div class="card quick-form">
+          <input type="search" id="inventorySearchInput" class="text-input full-btn" data-ui-placeholder="searchProductsPh" placeholder="Search by name, brand, category or barcode…">
+          <div class="form-row">
+            <label><span data-ui="lblCategory">Category</span>
+              <select id="prodFilterCategory"><option value="all" data-ui="optAllCats">All Categories</option></select>
+            </label>
+            <label><span data-ui="lblStockStatus">Stock Status</span>
+              <select id="prodFilterStock">
+                <option value="all" data-ui="optAllStock">All Stock Status</option>
+                <option value="low" data-ui="optLowStock">Low Stock</option>
+                <option value="out" data-ui="optOutStock">Out of Stock</option>
+                <option value="healthy" data-ui="optHealthyStock">Healthy Stock</option>
+                <option value="expiring" data-ui="optExpiringStock">Expiring Soon</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="card hidden" id="productDetailBox"></div>
+
+        <div class="card">
+          <div class="section-head"><h3 data-ui="secAllProducts">All Products</h3><button type="button" class="link-btn" data-go="product-analysis" data-ui="navProductAnalysis">Analyze Performance →</button></div>
+          <ul class="record-list" id="inventoryList"></ul>
+        </div>
+      </section>
+
+      <!-- 4B. ADD PRODUCT + BULK IMPORT PAGE -->
+      <section id="view-add-product" class="view">
+        <div class="card view-banner">
+          <div><h2>➕ <span data-ui="pageAddProdTitle">Add New Product</span></h2><p class="muted" data-ui="pageAddProdSub">Add one product manually or import multiple products via CSV/Excel.</p></div>
+          <button type="button" class="mini-mic-btn" data-speak-now="1">🎙️ <span data-ui="btnSpeak">Add by Voice</span></button>
+        </div>
+
+        <form class="card quick-form" id="manualAddItemForm">
+          <h3 data-ui="secSingleProd">Single Product Entry</h3>
+          <div class="form-row">
+            <label><span data-ui="lblProdName">Product Name</span> <input type="text" id="addItemNameInput" required placeholder="e.g. Parle-G Gold"></label>
+            <label><span data-ui="lblBrandName">Brand Name</span> <input type="text" id="addItemBrandInput" placeholder="e.g. Parle"></label>
+          </div>
+          <div class="form-row">
+            <label><span data-ui="lblCategory">Category</span> <select id="addItemCatSelect"></select></label>
+            <label><span data-ui="lblSupplier">Supplier</span> <input type="text" id="addItemSupplierInput" list="supplierDatalist" placeholder="Sharma Wholesale"></label>
+          </div>
+          <label><span data-ui="lblDescription">Description</span> <input type="text" id="addItemDescInput" placeholder="Short product details (optional)"></label>
+          <div class="form-row">
+            <label><span data-ui="lblPurchPrice">Purchase Price (₹)</span> <input type="number" id="addItemPurchInput" min="0" step="0.5" placeholder="4"></label>
+            <label><span data-ui="lblSellPrice">Selling Price (₹)</span> <input type="number" id="addItemSellInput" min="0" step="0.5" required placeholder="5"></label>
+          </div>
+          <div class="form-row">
+            <label><span data-ui="lblCurStock">Current Stock Qty</span> <input type="number" id="addItemStockInput" min="0" step="0.25" required value="20"></label>
+            <label><span data-ui="lblUnit">Unit</span>
+              <select id="addItemUnitSelect">
+                <option value="packet">packet</option>
+                <option value="piece">piece</option>
+                <option value="kg">kg</option>
+                <option value="gram">gram</option>
+                <option value="litre">litre</option>
+                <option value="bottle">bottle</option>
+                <option value="box">box</option>
+                <option value="dozen">dozen</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label><span data-ui="lblMinStock">Min Stock Alert Qty</span> <input type="number" id="addItemMinInput" min="0" step="1" value="5"></label>
+            <label><span data-ui="lblBarcode">Barcode / Code</span> <input type="text" id="addItemBarcodeInput" placeholder="8901234567890"></label>
+          </div>
+          <div class="form-row">
+            <label><span data-ui="lblExpiryDate">Expiry Date (Optional)</span> <input type="date" id="addItemExpiryInput"></label>
+            <label><span data-ui="lblProdImage">Product Image (Optional)</span> <input type="file" id="addItemImageInput" accept="image/*"></label>
+          </div>
+          <button type="submit" class="primary-btn full-btn" data-ui="btnSaveProd">Preview &amp; Save Product</button>
+        </form>
+
+        <div class="card quick-form">
+          <div class="section-head">
+            <h3>📥 Bulk Product Import (CSV / Excel CSV)</h3>
+            <a href="/api/products/template/csv" class="link-btn" download>Download Sample CSV</a>
+          </div>
+          <input type="file" id="bulkCsvFileInput" accept=".csv,text/csv">
+          <label>Or paste CSV rows below:
+            <textarea id="bulkCsvTextarea" rows="4" class="text-input" placeholder="product_name,brand,category,description,purchase_price,selling_price,stock_quantity,unit,minimum_stock,barcode,supplier_name,expiry_date"></textarea>
+          </label>
+          <button type="button" class="secondary-btn full-btn" id="bulkPreviewBtn">Validate &amp; Preview Import</button>
+          <div class="card hidden" id="bulkPreviewBox"></div>
+        </div>
+      </section>
+
+      <!-- 4C. CATEGORIES PAGE -->
+      <section id="view-categories" class="view">
+        <div class="card view-banner"><div><h2>🏷️ <span data-ui="pageCatTitle">Product Categories</span></h2><p class="muted" data-ui="pageCatSub">Create and rename categories for your kirana store.</p></div></div>
+        <form class="card quick-form" id="addCategoryForm">
+          <div class="form-row">
+            <label><span data-ui="lblNewCatName">New Category Name</span> <input type="text" id="newCategoryNameInput" required placeholder="e.g. Dry Fruits"></label>
+            <label style="justify-content:flex-end"><button type="submit" class="primary-btn" data-ui="btnCreateCat">Create Category</button></label>
+          </div>
+        </form>
+        <div class="card"><ul class="record-list" id="categoriesList"></ul></div>
+      </section>
+
+      <!-- 4D. STOCK MANAGEMENT PAGE -->
+      <section id="view-stock-mgmt" class="view">
+        <div class="card view-banner">
+          <div><h2>📊 <span data-ui="pageStockTitle">Stock Management</span></h2><p class="muted" data-ui="pageStockSub">Add or reduce stock with reason and view full stock movements.</p></div>
+          <button type="button" class="mini-mic-btn" data-speak-now="1">🎙️ <span data-ui="btnSpeak">Speak Stock</span></button>
+        </div>
+
+        <form class="card quick-form" id="stockAdjustForm">
+          <h3 data-ui="secAdjustStock">Adjust Product Stock</h3>
+          <label><span data-ui="lblProduct">Product</span> <select id="stockAdjProductSelect"></select></label>
+          <div class="form-row">
+            <label><span data-ui="lblAction">Action</span>
+              <select id="stockAdjTypeSelect">
+                <option value="add" data-ui="optAddStock">Add Stock (+)</option>
+                <option value="reduce" data-ui="optReduceStock">Reduce Stock (−)</option>
+              </select>
+            </label>
+            <label><span data-ui="lblQuantity">Quantity</span> <input type="number" id="stockAdjQtyInput" min="0.25" step="0.25" value="10" required></label>
+          </div>
+          <label><span data-ui="lblReason">Reason (Required when reducing stock)</span> <input type="text" id="stockAdjReasonInput" placeholder="e.g. New supplier delivery / Damaged / Expired"></label>
+          <button type="submit" class="primary-btn full-btn" data-ui="btnConfirmStock">Confirm Stock Update</button>
+        </form>
+
+        <form class="card quick-form" id="quickStockForm">
+          <h3 data-ui="secRecordDelivery">Record Supplier Stock Delivery</h3>
+          <div class="form-row">
+            <label><span data-ui="lblProduct">Product</span> <input type="text" id="stockItemInput" list="inventoryDatalist" placeholder="Parle-G Biscuit" required></label>
+            <label><span data-ui="lblQtyAdded">Qty Added</span> <input type="number" id="stockQtyInput" min="1" step="1" value="20" required></label>
+          </div>
+          <div class="form-row">
+            <label><span data-ui="lblSupplier">Supplier</span> <input type="text" id="stockSupplierInput" list="supplierDatalist" placeholder="Sharma Wholesale"></label>
+            <label><span data-ui="lblCostPaid">Cost Paid (₹)</span> <input type="number" id="stockCostInput" min="0" step="1" placeholder="160"></label>
+          </div>
+          <button type="submit" class="secondary-btn full-btn" data-ui="btnReviewDelivery">Review &amp; Add Delivery</button>
+        </form>
+
+        <div class="card"><h3 data-ui="secStockMovements">Stock Movement History</h3><ul class="record-list" id="stockMovementsList"></ul></div>
+        <div class="card"><h3 data-ui="secRecentDeliveries">Recent Stock Deliveries</h3><ul class="record-list" id="deliveryHistoryList"></ul></div>
+      </section>
+
+      <!-- 4E. PRODUCT PERFORMANCE ANALYSIS PAGE -->
+      <section id="view-product-analysis" class="view">
+        <div class="card view-banner"><div><h2>📈 <span data-ui="pageAnalysisTitle">Product Performance Analysis</span></h2><p class="muted" data-ui="pageAnalysisSub">Real SQL revenue, gross profit, inventory value &amp; AI recommendations.</p></div></div>
+        <div class="card quick-form">
+          <div class="form-row">
+            <label>Date Range
+              <select id="paRangeSelect">
+                <option value="today">Today</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="30d" selected>Last 30 Days</option>
+                <option value="month">This Month</option>
+                <option value="custom">Custom Range</option>
+              </select>
+            </label>
+            <label>Search Table <input type="search" id="paTableSearch" placeholder="Filter by product or category…"></label>
+          </div>
+          <div class="form-row hidden" id="paCustomDates">
+            <label>From <input type="date" id="paDateFrom"></label>
+            <label>To <input type="date" id="paDateTo"></label>
+          </div>
+          <button type="button" class="primary-btn full-btn" id="paApplyBtn" data-ui="btnRefreshAnalysis">Refresh Analysis</button>
+        </div>
+
+        <div class="kpi-grid" id="paKpiGrid"></div>
+        <div class="card"><h3>🤖 Smart Business Recommendations</h3><ul class="record-list" id="paRecommendationsList"></ul></div>
+        <div class="card"><h3>Category-wise Sales Revenue</h3><div id="paCategoryChart"></div></div>
+        <div class="card"><h3>🏆 Best-Selling Products</h3><ul class="record-list" id="paBestList"></ul></div>
+        <div class="card"><h3>⏸️ Products With No Sales in Period</h3><ul class="record-list" id="paNoSalesList"></ul></div>
+        <div class="card">
+          <h3>Product-Wise Performance (Revenue vs Gross Profit)</h3>
+          <div class="bill-table-wrap"><table class="bill-table"><thead><tr><th data-ui="lblProduct">Product</th><th>Sold</th><th>Revenue</th><th>Gross Profit</th><th>Stock</th></tr></thead><tbody id="paTableBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- 4F. LOW STOCK & EXPIRY ALERTS PAGE -->
+      <section id="view-alerts" class="view">
+        <div class="card view-banner">
+          <div><h2>⚠️ <span data-ui="pageAlertsTitle">Low Stock &amp; Expiry Alerts</span></h2><p class="muted" data-ui="pageAlertsSub">Monitor out-of-stock, low-stock and expiring products.</p></div>
+          <span class="badge-udhaar" id="alertsUnreviewedBadge">0 Unreviewed</span>
+        </div>
+        <div class="card"><ul class="record-list" id="alertsPageList"></ul></div>
+      </section>
+
+      <!-- 5. CUSTOMER MANAGEMENT PAGE -->
+      <section id="view-customers" class="view">
+        <div class="card view-banner"><div><h2>👥 <span data-ui="pageCustTitle">Customer Management</span></h2><p class="muted" data-ui="pageCustSub">Customer directory, phone numbers &amp; lifetime purchases.</p></div></div>
+        <form class="card quick-form" id="addCustomerForm">
+          <h3 data-ui="secAddCust">Add / Update Customer</h3>
+          <div class="form-row">
+            <label><span data-ui="lblCustomerName">Customer Name</span> <input type="text" id="custNameInput" required placeholder="Ravi"></label>
+            <label><span data-ui="lblPhone">Phone Number</span> <input type="tel" id="custPhoneInput" placeholder="9876543210"></label>
+          </div>
+          <button type="submit" class="primary-btn full-btn" data-ui="btnSaveCust">Save Customer</button>
+        </form>
+        <div class="card"><h3 data-ui="secCustDir">Customer Directory</h3><ul class="record-list" id="customerDirectoryList"></ul></div>
+      </section>
+
+      <!-- 6. UDHAAR MANAGEMENT PAGE -->
+      <section id="view-udhaar" class="view">
+        <div class="card view-banner">
+          <div><h2>📒 <span data-ui="pageUdhaarTitle">Udhaar (Customer Credit)</span></h2><p class="muted" data-ui="pageUdhaarSub">Track outstanding credit, partial payments &amp; reminders.</p></div>
+          <button type="button" class="mini-mic-btn" data-speak-now="1">🎙️ <span data-ui="btnSpeak">Voice Update</span></button>
+        </div>
+        <div class="card">
+          <div class="section-head"><h3 data-ui="secOutBalances">Outstanding Customer Balances</h3><span class="badge-udhaar" id="udhaarTotalBadge">₹0</span></div>
+          <ul class="record-list" id="udhaarList"></ul>
+        </div>
+        <div class="card"><h3 data-ui="secCustPayments">Recent Customer Payments</h3><ul class="record-list" id="customerPaymentsList"></ul></div>
+      </section>
+
+      <!-- 7. SUPPLIER MANAGEMENT PAGE -->
+      <section id="view-suppliers" class="view">
+        <div class="card view-banner"><div><h2>🚚 <span data-ui="pageSupTitle">Supplier Management</span></h2><p class="muted" data-ui="pageSupSub">Manage distributors &amp; settle supplier payables.</p></div></div>
+        <form class="card quick-form" id="addSupplierForm">
+          <h3 data-ui="secAddSup">Add Supplier</h3>
+          <div class="form-row">
+            <label><span data-ui="lblSupName">Supplier Name</span> <input type="text" id="supNameInput" required placeholder="Sharma Wholesale"></label>
+            <label><span data-ui="lblPhone">Phone</span> <input type="tel" id="supPhoneInput" placeholder="9810011223"></label>
+          </div>
+          <button type="submit" class="primary-btn full-btn" data-ui="btnSaveSup">Save Supplier</button>
+        </form>
+        <div class="card"><h3 data-ui="secSuppliersList">Suppliers &amp; Payables</h3><ul class="record-list" id="supplierList"></ul></div>
+      </section>
+
+      <!-- 8. EXPENSES PAGE -->
+      <section id="view-expenses" class="view">
+        <div class="card view-banner">
+          <div><h2>💸 <span data-ui="pageExpTitle">Shop Expenses</span></h2><p class="muted" data-ui="pageExpSub">Record transport, electricity, bags &amp; daily costs.</p></div>
+          <button type="button" class="mini-mic-btn" data-speak-now="1">🎙️ <span data-ui="btnSpeak">Speak Expense</span></button>
+        </div>
+        <form class="card quick-form" id="quickExpenseForm">
+          <div class="form-row">
+            <label><span data-ui="lblDescription">Description</span> <input type="text" id="expenseNoteInput" required placeholder="Transportation"></label>
+            <label><span data-ui="lblAmount">Amount (₹)</span> <input type="number" id="expenseAmountInput" min="1" step="1" required placeholder="150"></label>
+          </div>
+          <button type="submit" class="primary-btn full-btn" data-ui="btnSaveExp">Review &amp; Save Expense</button>
+        </form>
+        <div class="card"><h3 data-ui="secExpLog">Expense Log</h3><ul class="record-list" id="expensesList"></ul></div>
+      </section>
+
+      <!-- 9. BUSINESS ANALYTICS PAGE -->
+      <section id="view-analytics" class="view">
+        <div class="card view-banner">
+          <div><h2>📈 <span data-ui="pageAnalyticsTitle">Business Analytics</span></h2><p class="muted" data-ui="pageAnalyticsSub">Profit, sales vs yesterday, charts &amp; voice Q&amp;A.</p></div>
+          <button type="button" class="primary-btn" id="speakAnalyticsBtn">🔊 <span data-ui="btnReadInsights">Read Insights</span></button>
+        </div>
+        <div class="kpi-grid" id="analyticsKpiGrid"></div>
+        <div class="card"><h3>Sales vs Expenses (Daily Trend)</h3><div id="analyticsChartBox"></div></div>
+        <div class="card"><h3>Product Performance Today</h3><ul class="record-list" id="analyticsTopProducts"></ul></div>
+        <div class="card"><h3 data-ui="secExpLog">Recent Expenses</h3><ul class="record-list" id="analyticsExpenseReport"></ul></div>
+      </section>
+
+      <!-- 10. DAILY SUMMARY PAGE -->
+      <section id="view-summary" class="view">
+        <div class="card view-banner">
+          <div><h2>📊 <span data-ui="pageSummaryTitle">Daily Summary</span></h2><p class="muted" data-ui="pageSummarySub">Complete daily snapshot with voice readback.</p></div>
+          <button type="button" class="primary-btn" id="speakSummaryBtn">🔊 <span data-ui="btnReadInsights">Read Summary Aloud</span></button>
+        </div>
+        <div class="kpi-grid" id="summaryKpiGrid"></div>
+        <div class="card"><h3>🏆 <span data-ui="secTopSelling">Top Selling Today</span></h3><ul class="record-list" id="summaryTopList"></ul></div>
+        <div class="card"><h3>⚠️ <span data-ui="secLowRestock">Low Stock Restock List</span></h3><ul class="record-list" id="summaryLowList"></ul></div>
+      </section>
+
+      <!-- 11. TRANSACTION HISTORY PAGE -->
+      <section id="view-transactions" class="view">
+        <div class="card view-banner"><div><h2>🗂️ <span data-ui="pageHistoryTitle">Transaction History</span></h2><p class="muted" data-ui="pageHistorySub">SQL WHERE filter, ORDER BY sort &amp; confirmed DELETE.</p></div></div>
+        <div class="card quick-form">
+          <div class="form-row">
+            <label><span data-ui="lblType">Type</span>
+              <select id="txFilterType">
+                <option value="all">All Types</option>
+                <option value="sale">Sales</option>
+                <option value="udhaar">Udhaar Sales Only</option>
+                <option value="expense">Expenses</option>
+                <option value="payment">Payments</option>
+              </select>
+            </label>
+            <label><span data-ui="lblOrderBy">Order By</span>
+              <select id="txFilterOrder">
+                <option value="newest">Newest First</option>
+                <option value="amount_desc">Highest Amount</option>
+                <option value="amount_asc">Lowest Amount</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label><span data-ui="lblCustFilter">Customer Filter</span> <input type="text" id="txFilterCustomer" placeholder="e.g. Ravi"></label>
+            <label style="justify-content:flex-end"><button type="button" class="primary-btn" id="applyTxFilterBtn" data-ui="btnApplyFilter">Apply SQL Filter</button></label>
+          </div>
+        </div>
+        <div class="card"><ul class="record-list" id="txHistoryList"></ul></div>
+      </section>
+
+      <!-- 12. LANGUAGE SETTINGS PAGE (ALL 23 LANGUAGES + HONEST CAPABILITY + URDU RTL) -->
+      <section id="view-lang-settings" class="view">
+        <div class="card view-banner"><div><h2>🌐 <span data-ui="pageLangTitle">Language Settings (23 Languages)</span></h2><p class="muted" data-ui="pageLangSub">Includes all 22 Indian scheduled languages + English. Urdu enables RTL layout.</p></div></div>
+        <div class="card">
+          <input type="search" id="langSettingsSearch" class="text-input full-btn" data-ui-placeholder="searchLangPh" placeholder="Search 23 languages…">
+          <div class="lang-settings-grid" id="langSettingsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 13. VOICE SETTINGS PAGE -->
+      <section id="view-voice-settings" class="view">
+        <div class="card view-banner"><div><h2>🔊 <span data-ui="pageVoiceSetTitle">Voice &amp; Replay Settings</span></h2><p class="muted" data-ui="pageVoiceSetSub">Playback speed, auto-read confirmations, word highlight &amp; hybrid Gemini Nano AI status.</p></div></div>
+        <div class="card" id="nanoStatusBox"><h3>Hybrid AI Engine Status</h3><p class="muted">Checking Gemini Nano / Cloud availability…</p></div>
+        <div class="card quick-form">
+          <label><span data-ui="lblSpeed">Playback Speed</span>
+            <select id="voiceSpeedSelect">
+              <option value="0.75">0.75x (Slow &amp; Extra Clear)</option>
+              <option value="0.92">0.92x (Shopkeeper Clear)</option>
+              <option value="1.05">1.05x (Normal)</option>
+              <option value="1.2">1.20x (Fast)</option>
+            </select>
+          </label>
+          <label class="chk-row"><input type="checkbox" id="voiceAutoReadChk"> <span data-ui="lblAutoRead">Automatically read confirmations aloud</span></label>
+          <label class="chk-row"><input type="checkbox" id="voiceHighlightChk"> <span data-ui="lblHighlight">Highlight words while speaking</span></label>
+          <button type="button" class="secondary-btn" id="clearVoiceCacheBtn" data-ui="btnClearCache">Clear Cached Voice History</button>
+        </div>
+        <div class="card"><h3 data-ui="secCachedVoice">Cached Voice Responses</h3><ul class="record-list" id="voiceHistoryList"></ul></div>
+      </section>
+
+      <!-- 14. DATABASE ADMINISTRATION PAGE -->
+      <section id="view-db-admin" class="view">
+        <div class="card view-banner"><div><h2>🗄️ Database Administration</h2><p class="muted">Schema inspection, indexes, audit log &amp; admin-only ALTER migrations.</p></div></div>
+        <div class="card"><p id="dbAdminStatus" class="muted"></p></div>
+        <form class="card quick-form" id="adminAlterForm">
+          <h3>Controlled Schema Migration (ALTER TABLE ADD COLUMN)</h3>
+          <div class="form-row">
+            <label>Table
+              <select id="alterTableSelect">
+                <option value="products">products</option>
+                <option value="customers">customers</option>
+                <option value="suppliers">suppliers</option>
+                <option value="expenses">expenses</option>
+              </select>
+            </label>
+            <label>Column Type
+              <select id="alterTypeSelect">
+                <option value="TEXT">TEXT</option>
+                <option value="REAL">REAL</option>
+                <option value="INTEGER">INTEGER</option>
+              </select>
+            </label>
+          </div>
+          <label>New Column Name (lowercase_underscore) <input type="text" id="alterColInput" placeholder="e.g. gst_rate" required></label>
+          <button type="submit" class="primary-btn full-btn">Apply Controlled ALTER Migration</button>
+        </form>
+        <div class="card">
+          <div class="section-head"><h3>🩺 Admin Voice &amp; Database Diagnostics</h3><button type="button" class="small-action-btn" id="refreshDiagBtn">↻ Refresh</button></div>
+          <div id="adminDiagVoiceCard" class="muted">Sign in as Admin to view voice &amp; speech status.</div>
+          <div id="adminDiagDbCard" class="muted" style="margin-top:10px;"></div>
+          <h4 style="margin-top:12px;">Error Logs</h4>
+          <ul class="record-list" id="adminDiagErrorList"></ul>
+        </div>
+        <div class="card"><h3>Tables &amp; Columns</h3><ul class="record-list" id="dbSchemaList"></ul></div>
+        <div class="card"><h3>SQL Audit Log</h3><ul class="record-list" id="dbAuditList"></ul></div>
+      </section>
+
+      <!-- 15. LOGIN & REGISTRATION PAGE -->
+      <section id="view-auth" class="view">
+        <div class="card view-banner"><div><h2>🔐 <span data-ui="pageAuthTitle">Shopkeeper Login &amp; Registration</span></h2><p class="muted" data-ui="pageAuthSub">JWT-secured accounts for Shop Owner, Family Members &amp; Admin.</p></div></div>
+        <div class="card" id="authCurrentBox"></div>
+        <form class="card quick-form" id="loginForm">
+          <h3 data-ui="btnSignInSubmit">Sign In</h3>
+          <div class="form-row">
+            <label>Username <input type="text" id="loginUserInput" value="shopkeeper" required></label>
+            <label>Password <input type="password" id="loginPassInput" value="dukaan123" required></label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="primary-btn" data-ui="btnSignInSubmit">Sign In</button>
+            <button type="button" class="secondary-btn" id="quickAdminLoginBtn">Demo Admin Sign In</button>
+          </div>
+        </form>
+        <form class="card quick-form" id="registerForm">
+          <h3 data-ui="btnCreateAccount">Register New Family / Owner Account</h3>
+          <div class="form-row">
+            <label>Username <input type="text" id="regUserInput" required placeholder="anita"></label>
+            <label>Full Name <input type="text" id="regNameInput" required placeholder="Anita Gupta"></label>
+          </div>
+          <div class="form-row">
+            <label>Shop Name <input type="text" id="regShopInput" value="Apna Kirana Store"></label>
+            <label>Password <input type="password" id="regPassInput" required placeholder="min 4 chars"></label>
+          </div>
+          <button type="submit" class="secondary-btn full-btn" data-ui="btnCreateAccount">Create Account</button>
+        </form>
+      </section>
+    </main>
+
+    <datalist id="inventoryDatalist"></datalist>
+    <datalist id="customerDatalist"></datalist>
+    <datalist id="supplierDatalist"></datalist>
+  </div>
+
+  <!-- Floating AI Voice Assistant Button -->
+  <button type="button" class="floating-voice-fab" id="floatingVoiceFab" title="Open AI Voice Assistant" aria-label="Open AI Voice Assistant">🎙️</button>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <button type="button" class="mobile-bottom-btn active" data-go="dashboard"><span>🏠</span><span>Home</span></button>
+    <button type="button" class="mobile-bottom-btn" data-go="sales"><span>🧾</span><span>POS</span></button>
+    <button type="button" class="mobile-bottom-btn" data-go="inventory"><span>📦</span><span>Products</span></button>
+    <button type="button" class="mobile-bottom-btn" data-go="voice"><span>🎙️</span><span>Voice</span></button>
+    <button type="button" class="mobile-bottom-btn" id="mobileMoreBtn"><span>☰</span><span>More</span></button>
+  </nav>
+
+  <script src="js/languages.js"></script>
+  <script src="js/ui_full.js"></script>
+  <script src="js/idb.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="/shared-voice-engine/voice-session-manager.js"></script>
+  <script src="/shared-voice-engine/microphone-controller.js"></script>
+  <script src="/shared-voice-engine/audio-playback-manager.js"></script>
+  <script src="/shared-voice-engine/voice-orchestrator.js"></script>
+  <script src="js/voice_session.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/voice_agent.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/hybrid_ai.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/products_ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/saas_ui.js"></script>
+</body>
+</html>

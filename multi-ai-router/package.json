@@ -1,0 +1,30 @@
+{
+  "name": "multi-ai-router",
+  "version": "1.0.0",
+  "description": "Production-ready Multi-Provider AI API Router integrating Google Gemini, Groq, and Sarvam AI with automatic fallback, circuit breaker cooldown, and provider recovery.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "groq-sdk": "^1.6.0",
+    "helmet": "^8.3.0",
+    "pino": "^10.4.0",
+    "sarvamai": "^1.1.23",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^4.1.12"
+  }
+}

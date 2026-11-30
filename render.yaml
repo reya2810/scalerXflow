@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: dukaan-dost
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DUKAAN_TIMEZONE
+        value: Asia/Kolkata
+      - key: DUKAAN_JWT_SECRET
+        generateValue: true
+      - key: DUKAAN_DB_PATH
+        value: /tmp/dukaan_dost.db
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: multi-ai-router
+    runtime: node
+    rootDir: multi-ai-router
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false

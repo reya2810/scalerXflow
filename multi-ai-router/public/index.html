@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Multi-AI Siri Voice Agent</title>
+  <link rel="stylesheet" href="/voice-assets/styles.css" />
+</head>
+<body>
+  <main class="voice-shell" id="voiceApp">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>Multi-AI Voice Agent</h1>
+          <p class="subtitle">Gemini -> Groq -> Sarvam • Streaming Voice + Tamil &amp; Tanglish</p>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <label class="lang-select-wrap" for="langSelect">
+          <span class="sr-only">Language preference</span>
+          <select id="langSelect" aria-label="Language mode">
+            <option value="auto">Auto (Tamil / Tanglish / EN)</option>
+            <option value="tanglish">Tanglish</option>
+            <option value="tamil">தமிழ் (Tamil)</option>
+            <option value="english">English</option>
+          </select>
+        </label>
+        <div class="provider-strip" id="providerStrip" aria-label="Provider availability"></div>
+      </div>
+    </header>
+
+    <section class="orb-stage" aria-label="Voice assistant stage">
+      <div class="state-pill-row">
+        <span class="state-badge" id="stateBadge" data-state="IDLE">IDLE</span>
+        <span class="mic-perm-pill" id="micPermissionLabel">Mic: IDLE</span>
+        <span class="mic-perm-pill" id="aiSubsystemPill">AI: Standby</span>
+        <span class="mic-perm-pill" id="toolSubsystemPill">Tool: Idle</span>
+        <span class="mic-perm-pill" id="ttsSubsystemPill">TTS: Ready</span>
+        <span class="mic-perm-pill" id="sessionSubsystemPill">Session: Off</span>
+      </div>
+
+      <button
+        type="button"
+        id="voiceOrb"
+        class="siri-orb"
+        data-state="IDLE"
+        aria-label="Toggle Siri Voice Agent"
+      >
+        <span class="orb-ring ring-outer" aria-hidden="true"></span>
+        <span class="orb-ring ring-inner" aria-hidden="true"></span>
+        <span class="orb-core" aria-hidden="true"></span>
+        <span class="orb-label" id="orbLabel">Tap to Talk</span>
+      </button>
+
+      <div class="live-status" id="liveStatusAnnouncement" role="status" aria-live="polite">
+        Ready for continuous hands-free voice conversation.
+      </div>
+
+      <div class="mic-meter-wrap" aria-label="Microphone activity">
+        <span class="mic-meter-caption">Mic Level</span>
+        <div class="mic-meter-track">
+          <div class="mic-meter-fill" id="micLevelFill"></div>
+        </div>
+        <span class="latency-chip" id="latencyChip">First token: -- ms</span>
+      </div>
+
+      <div class="voice-controls">
+        <button type="button" id="startVoiceBtn" class="btn btn-primary">Start Voice Session</button>
+        <button type="button" id="pushToTalkBtn" class="btn btn-ghost">Push-to-Talk</button>
+        <button type="button" id="muteBtn" class="btn btn-ghost" aria-pressed="false">Mute Mic</button>
+        <button type="button" id="interruptBtn" class="btn btn-warn" disabled>Interrupt</button>
+        <button type="button" id="stopVoiceBtn" class="btn btn-danger" disabled>Stop Session</button>
+      </div>
+    </section>
+
+    <section class="panels-grid">
+      <article class="glass-card transcript-card">
+        <div class="card-head">
+          <h2>Live Transcript &amp; Reply</h2>
+          <span class="active-provider-badge" id="activeProviderBadge">Provider: --</span>
+        </div>
+
+        <div class="live-transcript-box">
+          <div class="transcript-line user-line">
+            <span class="line-tag">You</span>
+            <p id="liveUserTranscript" class="placeholder">Press Start Voice Mode or type below...</p>
+          </div>
+          <div class="transcript-line ai-line">
+            <span class="line-tag">Assistant</span>
+            <p id="liveAiResponse" class="placeholder">Streaming responses and spoken audio will appear here.</p>
+          </div>
+        </div>
+
+        <div id="agentPlanPanel" class="agent-plan-panel hidden" aria-label="Agent reasoning steps">
+          <div class="plan-header">Agent Plan &amp; Tool Verification</div>
+          <ul id="agentPlanList" class="agent-plan-list"></ul>
+        </div>
+
+        <div id="confirmationBanner" class="confirmation-banner hidden" role="alert">
+          <p id="confirmationMessage"></p>
+          <div class="confirmation-actions">
+            <button type="button" id="confirmActionBtn" class="btn btn-primary">Confirm Action</button>
+            <button type="button" id="cancelActionBtn" class="btn btn-ghost">Cancel</button>
+          </div>
+        </div>
+
+        <form id="textPromptForm" class="composer" autocomplete="off">
+          <input
+            type="text"
+            id="textPromptInput"
+            placeholder="Type or speak in Tamil, Tanglish, or English..."
+            aria-label="Message prompt"
+          />
+          <button type="submit" id="sendTextBtn" class="btn btn-primary">Send</button>
+        </form>
+      </article>
+
+      <article class="glass-card history-card">
+        <div class="card-head">
+          <h2>Conversation History</h2>
+          <button type="button" id="clearHistoryBtn" class="btn btn-small">Clear</button>
+        </div>
+        <div id="historyList" class="history-list" role="log" aria-live="off"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/shared-voice-engine/voice-session-manager.js"></script>
+  <script src="/shared-voice-engine/microphone-controller.js"></script>
+  <script src="/shared-voice-engine/audio-playback-manager.js"></script>
+  <script src="/shared-voice-engine/voice-orchestrator.js"></script>
+  <script type="module" src="/voice-assets/voice-agent.js"></script>
+</body>
+</html>

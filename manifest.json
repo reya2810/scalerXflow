@@ -1,0 +1,9 @@
+{
+  "name": "Dukaan Dost",
+  "short_name": "Dukaan Dost",
+  "description": "Voice-first kirana shop assistant in 22 Indian languages and English",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#0f6b4e"
+}

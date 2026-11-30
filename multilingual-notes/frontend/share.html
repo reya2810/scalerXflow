@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shared Note — Multilingual Notes</title>
+    <link rel="stylesheet" href="./src/shared/styles.css" />
+  </head>
+  <body>
+    <header id="app-header" class="site-header"></header>
+
+    <main class="page-container">
+      <div id="share-toolbar" class="share-toolbar" hidden>
+        <a href="./index.html" class="btn btn-sm" data-i18n="navNotes">
+          All Notes
+        </a>
+        <div class="share-toolbar-group">
+          <button id="copy-link-btn" type="button" class="btn btn-sm" data-i18n="copyLink">
+            Copy Link
+          </button>
+          <button id="download-md-btn" type="button" class="btn btn-sm" data-i18n="exportMd">
+            Export Markdown
+          </button>
+          <button id="print-btn" type="button" class="btn btn-sm" data-i18n="printNote">
+            Print
+          </button>
+          <button id="fork-btn" type="button" class="btn btn-sm btn-primary" data-i18n="forkNote">
+            Copy to My Notes
+          </button>
+        </div>
+      </div>
+
+      <section id="share-content" aria-live="polite"></section>
+    </main>
+
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script type="module" src="./src/pages/share.js"></script>
+  </body>
+</html>
